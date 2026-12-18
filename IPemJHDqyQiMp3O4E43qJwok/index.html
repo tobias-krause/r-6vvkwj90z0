@@ -4176,6 +4176,33 @@ html header .header-discussion { background: var(--pill-bg) !important; color: v
 .ds[data-ds="09"] .ds-stack > .ds-risks{grid-template-rows:repeat(3,minmax(0,1fr))}
 .ds[data-ds="09"] .ds-risks li,.ds[data-ds="09"] .ds-risks li:first-child{padding:10px 0;align-content:center}
 </style>
+<style>
+/* Tobias, 18 Dec 2026: "when you load the first page, the top appears while the bottom is already there ... have the bottom also appear".
+   The cover's contents panel staggered only rows 1-9; it now has 18 rows, so rows 10+ sat there from the start.
+   Every row now rises in one cascade (45 ms apart, rows 1-22 covered for headroom), ending about when the cover date fades in. */
+.v-cover.active .v-toc>:nth-child(1){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 0.700s backwards}
+.v-cover.active .v-toc>:nth-child(2){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 0.745s backwards}
+.v-cover.active .v-toc>:nth-child(3){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 0.790s backwards}
+.v-cover.active .v-toc>:nth-child(4){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 0.835s backwards}
+.v-cover.active .v-toc>:nth-child(5){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 0.880s backwards}
+.v-cover.active .v-toc>:nth-child(6){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 0.925s backwards}
+.v-cover.active .v-toc>:nth-child(7){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 0.970s backwards}
+.v-cover.active .v-toc>:nth-child(8){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.015s backwards}
+.v-cover.active .v-toc>:nth-child(9){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.060s backwards}
+.v-cover.active .v-toc>:nth-child(10){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.105s backwards}
+.v-cover.active .v-toc>:nth-child(11){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.150s backwards}
+.v-cover.active .v-toc>:nth-child(12){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.195s backwards}
+.v-cover.active .v-toc>:nth-child(13){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.240s backwards}
+.v-cover.active .v-toc>:nth-child(14){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.285s backwards}
+.v-cover.active .v-toc>:nth-child(15){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.330s backwards}
+.v-cover.active .v-toc>:nth-child(16){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.375s backwards}
+.v-cover.active .v-toc>:nth-child(17){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.420s backwards}
+.v-cover.active .v-toc>:nth-child(18){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.465s backwards}
+.v-cover.active .v-toc>:nth-child(19){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.510s backwards}
+.v-cover.active .v-toc>:nth-child(20){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.555s backwards}
+.v-cover.active .v-toc>:nth-child(21){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.600s backwards}
+.v-cover.active .v-toc>:nth-child(22){animation:dc-rise .45s cubic-bezier(.2,.7,.2,1) 1.645s backwards}
+</style>
 </head><body><div class="shell"><div class="deck-bg" aria-hidden="true"><div class="deck-bg-move"><i class="deck-bg-light"></i><i class="deck-bg-grid"></i><i class="deck-bg-wave"></i></div></div><div class="demo-backdrop" aria-hidden="true"></div><header><svg class="dc-logo ode-logo" viewBox="0 0 473 98" fill="none" role="img" aria-label="Ode with Anthropic">
 <path d="M0 49.4088C0 76.711 19.7392 90.4862 33.018 97.6841H51.7573C35.7483 89.4934 11.6727 76.8351 11.6727 49.5329V49.2847C11.6727 21.9825 35.7483 9.32421 51.7573 1.13354H33.018C19.7392 8.3314 0 22.1066 0 49.4088ZM30.9011 49.4088C30.9011 72.4916 49.3994 85.6463 61.8095 97.6841H77.0739C57.8382 80.0618 42.6979 66.5347 42.6979 49.4088C42.6979 32.2829 57.8382 18.7559 77.0739 1.13354H61.8095C49.3994 13.1713 30.9011 26.326 30.9011 49.4088ZM64.0361 49.4088C64.0361 69.7614 80.921 88.1283 86.3815 97.6841H99.4121C92.0901 86.515 75.8329 66.6588 75.8329 49.4088C75.8329 32.1588 92.0901 12.3026 99.4121 1.13354H86.3815C80.921 10.6893 64.0361 29.0563 64.0361 49.4088Z" fill="currentColor"/>
 <path d="M116.367 97.6841H105.367V1.13354H116.367V97.6841Z" fill="currentColor"/>
