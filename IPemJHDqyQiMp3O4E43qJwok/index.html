@@ -4058,7 +4058,64 @@ html header .header-discussion { background: var(--pill-bg) !important; color: v
 #overview .v-toc > .agenda-home { margin-top: 6px; margin-bottom: 6px; }
 #overview .v-toc > .p-label { margin-top: 6px; margin-bottom: 4px; }
 #overview .v-toc > .agenda-chapter-label, #overview .v-toc > .agenda-appendix-label { margin-top: 8px; margin-bottom: 2px; padding-top: 8px; }
-</style></head><body><div class="shell"><div class="deck-bg" aria-hidden="true"><div class="deck-bg-move"><i class="deck-bg-light"></i><i class="deck-bg-grid"></i><i class="deck-bg-wave"></i></div></div><div class="demo-backdrop" aria-hidden="true"></div><header><svg class="dc-logo ode-logo" viewBox="0 0 473 98" fill="none" role="img" aria-label="Ode with Anthropic">
+</style>
+<style>
+/* Tobias, 18 Dec 2026: "more animations, without being annoying ... SUBTLE motions", "a top down glow in a loop",
+   "when hoovering above cards, make them move", "everything should feel interactive, while professional".
+   Rules: each page builds once on arrival; after that only one slow light travels each sequence; all of it stops
+   under prefers-reduced-motion. */
+
+/* Fee curve (page 09): the line draws left to right, its shading follows, a dot rides the line to Year 5,
+   $100M lands as the line crosses the dashed goal, then a slow, darker shade keeps passing through the area. */
+@keyframes mo-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes mo-head {
+  0%   { left: 10%;  top: 94.25%; } 10%  { left: 19%;  top: 92.42%; } 20%  { left: 28%;  top: 89.99%; }
+  30%  { left: 37%;  top: 86.79%; } 40%  { left: 46%;  top: 82.57%; } 50%  { left: 55%;  top: 77.01%; }
+  60%  { left: 64%;  top: 69.66%; } 70%  { left: 73%;  top: 59.97%; } 80%  { left: 82%;  top: 47.18%; }
+  90%  { left: 91%;  top: 30.30%; } 100% { left: 100%; top: 8.03%; }
+}
+.ds .ds-curve-shine stop { stop-color: var(--bx-fg); }
+.ds .ds-curve-head { position: absolute; left: 100%; top: 8.03%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: var(--bx-fg); box-shadow: 0 0 0 2px var(--bx-bg); pointer-events: none; }
+.p-slide.active .ds :is(.ds-curve-line, .ds-curve-area, .ds-curve-shine) { animation: mo-reveal 1.8s linear 1s backwards; }
+.p-slide.active .ds .ds-curve-head { animation: mo-head 1.8s linear 1s backwards, ds-ring-ink 2.4s ease-out 3.2s infinite; }
+.p-slide.active .ds .ds-curve-dot { animation: dc-dot-in .45s cubic-bezier(.34, 1.56, .64, 1) .85s backwards; }
+.p-slide.active .ds .ds-curve-tag.is-goal { animation: dc-in .45s ease 2.62s backwards; }
+.p-slide.active .ds .ds-curve-tag.is-ill { animation: dc-in .5s ease 2.9s backwards; }
+
+/* Roadmap (page 08): bars fill month by month, each launch label lands as its Launch bar fills. */
+.ds .ds-road .ds-st[style*="--c:2/"] { --m: 0; }  .ds .ds-road .ds-st[style*="--c:3/"] { --m: 1; }
+.ds .ds-road .ds-st[style*="--c:4/"] { --m: 2; }  .ds .ds-road .ds-st[style*="--c:5/"] { --m: 3; }
+.ds .ds-road .ds-st[style*="--c:6/"] { --m: 4; }  .ds .ds-road .ds-st[style*="--c:7/"] { --m: 5; }
+.ds .ds-road .ds-st[style*="--c:8/"] { --m: 6; }  .ds .ds-road .ds-st[style*="--c:9/"] { --m: 7; }
+.ds .ds-road .ds-st[style*="--c:10/"] { --m: 8; } .ds .ds-road .ds-st[style*="--c:11/"] { --m: 9; }
+.ds .ds-road .ds-st[style*="--c:12/"] { --m: 10; } .ds .ds-road .ds-st[style*="--c:13/"] { --m: 11; }
+.p-slide.active .ds .ds-road .ds-st { animation: dc-draw .45s cubic-bezier(.45, 0, .2, 1) calc(.6s + var(--m, 0) * .13s) backwards; }
+.p-slide.active .ds .ds-road .ds-live[style*="--c:5/"] { animation: dc-in .45s ease 1.6s backwards; }
+.p-slide.active .ds .ds-road .ds-live[style*="--c:8/"] { animation: dc-in .45s ease 1.99s backwards; }
+.p-slide.active .ds .ds-road .ds-live[style*="--c:11/"] { animation: dc-in .45s ease 2.38s backwards; }
+.p-slide.active .ds .ds-road .ds-first { animation: dc-in .45s ease 1.1s backwards; }
+
+/* The travelling light the script below places on each sequence. */
+.mo-light { position: absolute; z-index: 3; pointer-events: none; border-radius: 99px; opacity: 0; grid-area: auto; }
+
+/* Cards lift a little under the pointer, on devices that have one. */
+@media (hover: hover) {
+  .ds :is(.ds-cards > .ds-box:not(.p5-card), .ds-people > .ds-box, .ds-leads > .ds-lead, .ds-col > .ds-box.ds-point) {
+    transition: opacity .25s ease, outline-color .25s ease, translate .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease;
+  }
+  .ds :is(.ds-cards > .ds-box:not(.p5-card), .ds-people > .ds-box, .ds-leads > .ds-lead, .ds-col > .ds-box.ds-point):hover {
+    translate: 0 -4px; box-shadow: 0 16px 32px -20px rgb(60 46 42 / .5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-slide.active .ds :is(.ds-curve-line, .ds-curve-area, .ds-curve-shine, .ds-curve-head, .ds-curve-tag, .ds-road .ds-st, .ds-road .ds-live, .ds-road .ds-first) { animation: none !important; }
+  .ds .ds-curve-shine, .mo-light { display: none !important; }
+  .ds :is(.ds-cards > .ds-box, .ds-people > .ds-box, .ds-leads > .ds-lead, .ds-col > .ds-box.ds-point):hover { translate: none; }
+}
+</style>
+</head><body><div class="shell"><div class="deck-bg" aria-hidden="true"><div class="deck-bg-move"><i class="deck-bg-light"></i><i class="deck-bg-grid"></i><i class="deck-bg-wave"></i></div></div><div class="demo-backdrop" aria-hidden="true"></div><header><svg class="dc-logo ode-logo" viewBox="0 0 473 98" fill="none" role="img" aria-label="Ode with Anthropic">
 <path d="M0 49.4088C0 76.711 19.7392 90.4862 33.018 97.6841H51.7573C35.7483 89.4934 11.6727 76.8351 11.6727 49.5329V49.2847C11.6727 21.9825 35.7483 9.32421 51.7573 1.13354H33.018C19.7392 8.3314 0 22.1066 0 49.4088ZM30.9011 49.4088C30.9011 72.4916 49.3994 85.6463 61.8095 97.6841H77.0739C57.8382 80.0618 42.6979 66.5347 42.6979 49.4088C42.6979 32.2829 57.8382 18.7559 77.0739 1.13354H61.8095C49.3994 13.1713 30.9011 26.326 30.9011 49.4088ZM64.0361 49.4088C64.0361 69.7614 80.921 88.1283 86.3815 97.6841H99.4121C92.0901 86.515 75.8329 66.6588 75.8329 49.4088C75.8329 32.1588 92.0901 12.3026 99.4121 1.13354H86.3815C80.921 10.6893 64.0361 29.0563 64.0361 49.4088Z" fill="currentColor"/>
 <path d="M116.367 97.6841H105.367V1.13354H116.367V97.6841Z" fill="currentColor"/>
 <path d="M221.734 49.4088C221.734 76.711 201.995 90.4862 188.716 97.6841H169.977C185.986 89.4934 210.062 76.8351 210.062 49.5329V49.2847C210.062 21.9825 185.986 9.32421 169.977 1.13354H188.716C201.995 8.3314 221.734 22.1066 221.734 49.4088ZM190.833 49.4088C190.833 72.4916 172.335 85.6463 159.925 97.6841H144.66C163.896 80.0618 179.036 66.5347 179.036 49.4088C179.036 32.2829 163.896 18.7559 144.66 1.13354H159.925C172.335 13.1713 190.833 26.326 190.833 49.4088ZM157.698 49.4088C157.698 69.7614 140.813 88.1283 135.353 97.6841H122.322C129.644 86.515 145.901 66.6588 145.901 49.4088C145.901 32.1588 129.644 12.3026 122.322 1.13354H135.353C140.813 10.6893 157.698 29.0563 157.698 49.4088Z" fill="currentColor"/>
@@ -4685,14 +4742,14 @@ html header .header-discussion { background: var(--pill-bg) !important; color: v
       </div>
       <figure class="ds-curve" role="img" aria-label="Curve at 2x year over year: Ode fees grow from $8.4M in year 1 and pass $100M a year in year 5.">
         <div class="ds-curve-plot" aria-hidden="true">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-            <path class="ds-curve-area" d="M10.00,94.25 L12.25,93.84 L14.50,93.40 L16.75,92.92 L19.00,92.42 L21.25,91.87 L23.50,91.29 L25.75,90.66 L28.00,89.99 L30.25,89.27 L32.50,88.50 L34.75,87.68 L37.00,86.79 L39.25,85.85 L41.50,84.83 L43.75,83.74 L46.00,82.57 L48.25,81.32 L50.50,79.98 L52.75,78.55 L55.00,77.01 L57.25,75.36 L59.50,73.59 L61.75,71.69 L64.00,69.66 L66.25,67.48 L68.50,65.15 L70.75,62.65 L73.00,59.97 L75.25,57.09 L77.50,54.01 L79.75,50.71 L82.00,47.18 L84.25,43.38 L86.50,39.32 L88.75,34.97 L91.00,30.30 L93.25,25.30 L95.50,19.93 L97.75,14.19 L100.00,8.03 L100,100 L10,100 Z"/>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="ds-curve-sheen" gradientUnits="userSpaceOnUse" x1="-30" y1="0" x2="0" y2="0"><stop offset="0" stop-opacity="0"/><stop offset=".5" stop-opacity=".16"/><stop offset="1" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0;140 0;140 0" keyTimes="0;.45;1" dur="7s" begin="4.6s" repeatCount="indefinite"/></linearGradient></defs>
+            <path class="ds-curve-area" d="M10.00,94.25 L12.25,93.84 L14.50,93.40 L16.75,92.92 L19.00,92.42 L21.25,91.87 L23.50,91.29 L25.75,90.66 L28.00,89.99 L30.25,89.27 L32.50,88.50 L34.75,87.68 L37.00,86.79 L39.25,85.85 L41.50,84.83 L43.75,83.74 L46.00,82.57 L48.25,81.32 L50.50,79.98 L52.75,78.55 L55.00,77.01 L57.25,75.36 L59.50,73.59 L61.75,71.69 L64.00,69.66 L66.25,67.48 L68.50,65.15 L70.75,62.65 L73.00,59.97 L75.25,57.09 L77.50,54.01 L79.75,50.71 L82.00,47.18 L84.25,43.38 L86.50,39.32 L88.75,34.97 L91.00,30.30 L93.25,25.30 L95.50,19.93 L97.75,14.19 L100.00,8.03 L100,100 L10,100 Z"/> <path class="ds-curve-shine" fill="url(#ds-curve-sheen)" d="M10.00,94.25 L12.25,93.84 L14.50,93.40 L16.75,92.92 L19.00,92.42 L21.25,91.87 L23.50,91.29 L25.75,90.66 L28.00,89.99 L30.25,89.27 L32.50,88.50 L34.75,87.68 L37.00,86.79 L39.25,85.85 L41.50,84.83 L43.75,83.74 L46.00,82.57 L48.25,81.32 L50.50,79.98 L52.75,78.55 L55.00,77.01 L57.25,75.36 L59.50,73.59 L61.75,71.69 L64.00,69.66 L66.25,67.48 L68.50,65.15 L70.75,62.65 L73.00,59.97 L75.25,57.09 L77.50,54.01 L79.75,50.71 L82.00,47.18 L84.25,43.38 L86.50,39.32 L88.75,34.97 L91.00,30.30 L93.25,25.30 L95.50,19.93 L97.75,14.19 L100.00,8.03 L100,100 L10,100 Z"/>
             <line class="ds-curve-goal" x1="0" y1="30.83" x2="100" y2="30.83"/>
             <path class="ds-curve-line" d="M10.00,94.25 L12.25,93.84 L14.50,93.40 L16.75,92.92 L19.00,92.42 L21.25,91.87 L23.50,91.29 L25.75,90.66 L28.00,89.99 L30.25,89.27 L32.50,88.50 L34.75,87.68 L37.00,86.79 L39.25,85.85 L41.50,84.83 L43.75,83.74 L46.00,82.57 L48.25,81.32 L50.50,79.98 L52.75,78.55 L55.00,77.01 L57.25,75.36 L59.50,73.59 L61.75,71.69 L64.00,69.66 L66.25,67.48 L68.50,65.15 L70.75,62.65 L73.00,59.97 L75.25,57.09 L77.50,54.01 L79.75,50.71 L82.00,47.18 L84.25,43.38 L86.50,39.32 L88.75,34.97 L91.00,30.30 L93.25,25.30 L95.50,19.93 L97.75,14.19 L100.00,8.03"/>
           </svg>
           <span class="ds-curve-tag is-ill">2x YoY</span>
           <span class="ds-curve-tag is-goal" style="--y:30.83%">$100M</span>
-          <span class="ds-curve-dot" style="--x:10%;--y:94.25%"></span>
+          <span class="ds-curve-dot" style="--x:10%;--y:94.25%"></span> <span class="ds-curve-head" aria-hidden="true"></span>
           <span class="ds-curve-tag is-start" style="--x:10%;--y:94.25%">$8.4M</span>
         </div>
         <ol class="ds-curve-x is-end" aria-hidden="true"><li style="--x:10%">Year 1</li><li style="--x:32.5%">Year 2</li><li style="--x:55%">Year 3</li><li style="--x:77.5%">Year 4</li><li style="--x:100%">Year 5</li></ol>
@@ -6109,4 +6166,102 @@ window.__p5story={open:(id,n)=>{open(id,document.querySelector('.p5-card[data-st
   new MutationObserver(fit).observe(d, { attributes: true, attributeFilter: ['open'] });
   addEventListener('resize', fit);
 })();
-</script></body></html>
+</script>
+<script>
+/* Travelling light (Tobias, 18 Dec 2026: "a top down glow in a loop, subtle ... more like these things"): once a page
+   has built in, a soft light runs along each sequence every 7 s and each step glows as it passes. It runs only on the
+   page in view and not at all under prefers-reduced-motion. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+  const PERIOD = 7000, TRAVEL = 3000, START = 4000; /* after the page map's glass and every build have settled */
+  const TRACKS = [
+    { sel: '.ds-timeline', axis: 'y', nodes: ':scope > li', pseudo: '::before', at: [4.5, 22.5] },
+    { sel: '.ds-flow .ds-stages', axis: 'x', nodes: ':scope > li > b' },
+    { sel: '.ds-hour', axis: 'y', nodes: ':scope > li > b' },
+    { sel: '.ds-path', axis: 'x', nodes: ':scope > li', pseudo: '::before', at: [6.5, 6.5] },
+    { sel: '.ds-split', axis: 'x', bar: true },
+    { sel: '.ds-road', wave: ':scope > .ds-st' },
+  ];
+  const rgbOf = (el) => {
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const m = getComputedStyle(e).backgroundColor.match(/\d+(\.\d+)?/g);
+      if (m && (m.length < 4 || +m[3] > .5)) return m.slice(0, 3).map(Number);
+    }
+    return [255, 255, 255];
+  };
+  const glowFor = (el) => {
+    const [r, g, b] = rgbOf(el);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.62 ? '255,255,255' : '74,107,134';
+  };
+  const running = new Map();
+  const local = (el, box, scale) => { const r = el.getBoundingClientRect(); return [(r.left - box.left) / scale, (r.top - box.top) / scale, r.width / scale, r.height / scale]; };
+  const pulse = (el, glow, delay, pseudo, base) => el.animate([
+    { boxShadow: base, offset: 0 },
+    { boxShadow: (base === 'none' ? '' : base + ', ') + `0 0 0 4px rgba(${glow},.28), 0 0 16px 2px rgba(${glow},.55)`, offset: .05 },
+    { boxShadow: base, offset: .2 }, { boxShadow: base, offset: 1 },
+  ], { duration: PERIOD, delay, iterations: Infinity, easing: 'ease-out', pseudoElement: pseudo });
+
+  function start(slide) {
+    const anims = [];
+    for (const t of TRACKS) for (const track of slide.querySelectorAll(t.sel)) {
+      const box = track.getBoundingClientRect(); if (!box.width) continue;
+      const scale = box.width / track.offsetWidth || 1;
+      const glow = glowFor(track);
+      if (t.wave) {
+        const bars = [...track.querySelectorAll(t.wave)];
+        const xs = bars.map((el) => local(el, box, scale)); const min = Math.min(...xs.map((x) => x[0])), max = Math.max(...xs.map((x) => x[0] + x[2]));
+        bars.forEach((el, i) => anims.push(el.animate([
+          { filter: 'brightness(1)', boxShadow: 'none', offset: 0 },
+          { filter: 'brightness(1.12)', boxShadow: `0 0 0 2px rgba(255,255,255,.45), 0 0 14px rgba(255,255,255,.6)`, offset: .04 },
+          { filter: 'brightness(1)', boxShadow: 'none', offset: .16 }, { filter: 'brightness(1)', boxShadow: 'none', offset: 1 },
+        ], { duration: PERIOD, delay: ((xs[i][0] + xs[i][2] / 2 - min) / (max - min)) * TRAVEL, iterations: Infinity, easing: 'ease-out' })));
+        continue;
+      }
+      let pts;
+      if (t.bar) pts = [[0, box.height / scale / 2], [box.width / scale, box.height / scale / 2]];
+      else {
+        const nodes = [...track.querySelectorAll(t.nodes)]; if (nodes.length < 2) continue;
+        pts = nodes.map((n) => { const [x, y, w, h] = local(n, box, scale); return t.at ? [x + t.at[0], y + t.at[1]] : [x + w / 2, y + h / 2]; });
+        nodes.forEach((n, i) => {
+          const base = getComputedStyle(n, t.pseudo || null).boxShadow;
+          const frac = i / (nodes.length - 1);
+          try { anims.push(pulse(n, glow, Math.max(0, frac * TRAVEL - 150), t.pseudo, base)); } catch (e) { /* pseudo-element animation unsupported */ }
+        });
+      }
+      if (getComputedStyle(track).position === 'static') track.style.position = 'relative';
+      const light = document.createElement('i'); light.className = 'mo-light'; light.setAttribute('aria-hidden', 'true');
+      const len = t.axis === 'x' ? (t.bar ? 180 : 150) : 90, thick = t.bar ? box.height / scale : 3;
+      const [a, z] = [pts[0], pts[pts.length - 1]];
+      const dir = t.axis === 'x' ? '90deg' : '180deg';
+      Object.assign(light.style, t.axis === 'x'
+        ? { left: '0px', top: (a[1] - thick / 2) + 'px', width: len + 'px', height: thick + 'px' }
+        : { left: (a[0] - thick / 2) + 'px', top: '0px', width: thick + 'px', height: len + 'px' });
+      light.style.background = `linear-gradient(${dir}, rgba(${glow},0), rgba(${glow},${t.bar ? .55 : .95}), rgba(${glow},0))`;
+      light.style.boxShadow = t.bar ? 'none' : `0 0 8px rgba(${glow},.6)`;
+      track.append(light);
+      const from = (t.axis === 'x' ? a[0] : a[1]) - len / 2, to = (t.axis === 'x' ? z[0] : z[1]) - len / 2;
+      const tr = (v) => t.axis === 'x' ? `translateX(${v}px)` : `translateY(${v}px)`;
+      const end = TRAVEL / PERIOD;
+      anims.push(light.animate([
+        { transform: tr(from), opacity: 0, offset: 0 }, { opacity: 1, offset: end * .12 },
+        { opacity: 1, offset: end * .85 }, { transform: tr(to), opacity: 0, offset: end }, { transform: tr(to), opacity: 0, offset: 1 },
+      ], { duration: PERIOD, iterations: Infinity, easing: 'linear' }));
+      anims.push({ cancel: () => light.remove() });
+    }
+    running.set(slide, anims);
+  }
+  const stop = (slide) => { (running.get(slide) || []).forEach((a) => a.cancel()); running.delete(slide); };
+  const timers = new Map();
+  const sync = (slide) => {
+    const on = slide.classList.contains('active');
+    if (on && !running.has(slide) && !timers.has(slide)) {
+      timers.set(slide, setTimeout(() => { timers.delete(slide); if (slide.classList.contains('active')) start(slide); }, START));
+    } else if (!on) { clearTimeout(timers.get(slide)); timers.delete(slide); stop(slide); }
+  };
+  const slides = [...document.querySelectorAll('section.slide')];
+  const mo = new MutationObserver((list) => list.forEach((r) => sync(r.target)));
+  slides.forEach((sl) => { mo.observe(sl, { attributes: true, attributeFilter: ['class'] }); sync(sl); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => slides.forEach((sl) => { if (running.has(sl)) { stop(sl); start(sl); } }), 300); });
+})();
+</script>
+</body></html>
