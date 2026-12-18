@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1600, minimum-scale=0.1"><meta name="robots" content="noindex">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1600, minimum-scale=0.1"><style>/* Tobias, 18 Dec 2026: "make sure on mobile it reads 1-1 like on desktop". The page is laid out 1600px wide, so iPhone Safari autosizes long paragraphs (e.g. the Executive Summary) and they wrap and clip; this keeps every font at its desktop size. */ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style><meta name="robots" content="noindex">
 <meta name="description" content="Frontier AI meets Government. Making New York State the procurement lighthouse for America, powered by Claude: a flagship case for Ode&#x27;s Government practice. Ode with Anthropic&nbsp; |&nbsp; Prompt&nbsp; |&nbsp; Tobias Krause">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tobias-krause.github.io/r-6vvkwj90z0/IPemJHDqyQiMp3O4E43qJwok/">
@@ -4051,7 +4051,13 @@ html header .header-discussion { background: var(--pill-bg) !important; color: v
 .ds .ds-cards > .ds-point:has(.ds-pc) { padding-top: 14px; padding-bottom: 14px; }
 </style>
 <style>/* Audit D3, 18 Dec 2026: small tomato text at WCAG AA (6.7:1). */ .p1-text sup.dc-ref{color:#a8321a}</style>
-</head><body><div class="shell"><div class="deck-bg" aria-hidden="true"><div class="deck-bg-move"><i class="deck-bg-light"></i><i class="deck-bg-grid"></i><i class="deck-bg-wave"></i></div></div><div class="demo-backdrop" aria-hidden="true"></div><header><svg class="dc-logo ode-logo" viewBox="0 0 473 98" fill="none" role="img" aria-label="Ode with Anthropic">
+<style>/* Tobias, 18 Dec 2026: "Shrink this slightly so you don't have to scroll" (the menu). Tighter rows and chapter gaps, titles 18px to 17px; the cover's table of contents is unchanged. */
+#overview .v-toc > button { padding-top: 3px; padding-bottom: 3px; }
+#overview .v-toc > button strong { font-size: 17px; }
+#overview .v-toc > .agenda-home { margin-top: 6px; margin-bottom: 6px; }
+#overview .v-toc > .p-label { margin-top: 6px; margin-bottom: 4px; }
+#overview .v-toc > .agenda-chapter-label, #overview .v-toc > .agenda-appendix-label { margin-top: 8px; margin-bottom: 2px; padding-top: 8px; }
+</style></head><body><div class="shell"><div class="deck-bg" aria-hidden="true"><div class="deck-bg-move"><i class="deck-bg-light"></i><i class="deck-bg-grid"></i><i class="deck-bg-wave"></i></div></div><div class="demo-backdrop" aria-hidden="true"></div><header><svg class="dc-logo ode-logo" viewBox="0 0 473 98" fill="none" role="img" aria-label="Ode with Anthropic">
 <path d="M0 49.4088C0 76.711 19.7392 90.4862 33.018 97.6841H51.7573C35.7483 89.4934 11.6727 76.8351 11.6727 49.5329V49.2847C11.6727 21.9825 35.7483 9.32421 51.7573 1.13354H33.018C19.7392 8.3314 0 22.1066 0 49.4088ZM30.9011 49.4088C30.9011 72.4916 49.3994 85.6463 61.8095 97.6841H77.0739C57.8382 80.0618 42.6979 66.5347 42.6979 49.4088C42.6979 32.2829 57.8382 18.7559 77.0739 1.13354H61.8095C49.3994 13.1713 30.9011 26.326 30.9011 49.4088ZM64.0361 49.4088C64.0361 69.7614 80.921 88.1283 86.3815 97.6841H99.4121C92.0901 86.515 75.8329 66.6588 75.8329 49.4088C75.8329 32.1588 92.0901 12.3026 99.4121 1.13354H86.3815C80.921 10.6893 64.0361 29.0563 64.0361 49.4088Z" fill="currentColor"/>
 <path d="M116.367 97.6841H105.367V1.13354H116.367V97.6841Z" fill="currentColor"/>
 <path d="M221.734 49.4088C221.734 76.711 201.995 90.4862 188.716 97.6841H169.977C185.986 89.4934 210.062 76.8351 210.062 49.5329V49.2847C210.062 21.9825 185.986 9.32421 169.977 1.13354H188.716C201.995 8.3314 221.734 22.1066 221.734 49.4088ZM190.833 49.4088C190.833 72.4916 172.335 85.6463 159.925 97.6841H144.66C163.896 80.0618 179.036 66.5347 179.036 49.4088C179.036 32.2829 163.896 18.7559 144.66 1.13354H159.925C172.335 13.1713 190.833 26.326 190.833 49.4088ZM157.698 49.4088C157.698 69.7614 140.813 88.1283 135.353 97.6841H122.322C129.644 86.515 145.901 66.6588 145.901 49.4088C145.901 32.1588 129.644 12.3026 122.322 1.13354H135.353C140.813 10.6893 157.698 29.0563 157.698 49.4088Z" fill="currentColor"/>
@@ -6087,4 +6093,19 @@ window.__p5story={open:(id,n)=>{open(id,document.querySelector('.p5-card[data-st
   addEventListener('resize', () => current && !isCard(panelOf(current)) && place(current, panelOf(current)));
 })();
 </script>
-</body></html>
+<script>/* The menu never scrolls: on a short window its list shrinks to fit (Tobias, 18 Dec 2026). */
+(() => {
+  const d = document.getElementById('overview');
+  const toc = d && d.querySelector('.v-toc');
+  if (!toc) return;
+  const fit = () => {
+    if (!d.open) return;
+    toc.style.zoom = '';
+    const others = d.scrollHeight - toc.offsetHeight;
+    const room = d.clientHeight - others;
+    if (toc.offsetHeight > room) toc.style.zoom = Math.max(0.6, room / toc.offsetHeight).toFixed(3);
+  };
+  new MutationObserver(fit).observe(d, { attributes: true, attributeFilter: ['open'] });
+  addEventListener('resize', fit);
+})();
+</script></body></html>
